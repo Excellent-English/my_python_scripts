@@ -23,7 +23,7 @@ countries = db.get_countries()
 
 def run_quality_check_details(quality_check_page,
                               sap_id, admin_role, user_email_address, first_selected_item, total_items, items_not_mine, status_number,
-                              country, company_code, qc_status, vendor_type, vendor_number, order_by, refresh_main_window):
+                              country, company_code, qc_status, vendor_type, vendor_number, order_by, refresh_main_window, personal_counter):
     print("OPENING NEW DETAILS WINDOW")
 
     # Zamknij / ukryj główne okno
@@ -58,6 +58,8 @@ def run_quality_check_details(quality_check_page,
     print(f"Oto przekazane vendor type: {vendor_type}")
     print(f"Oto przekazane vendor number: {vendor_number}")
     print(f"Oto przekazane order by: {order_by}")
+
+    print(f"Oto przekazany personal counter: {personal_counter}")
 
     comment_dedicated_to_selected_item = first_selected_item['First_comment']
     follow_up_dedicated_to_selected_item = first_selected_item['Second_comment']
@@ -353,6 +355,10 @@ def run_quality_check_details(quality_check_page,
 
     frame_quality_check_details_top = AppFrame(quality_check_page_details, width = 1000, height = 100)
     frame_quality_check_details_top.place(x=50, y=65)
+
+    label_personal_counter = App_Label_Title(frame_quality_check_details_top, text=f"Number of items audited today: {personal_counter}", font= ("Open Sans", 12), text_color = "#8B7A6B")
+    label_personal_counter.place(x=520, y=8)
+    label_personal_counter.configure(text=f"Number of items audited today: {personal_counter}")
 
     label_number_of_items_found = App_Label_Title(frame_quality_check_details_top, text=f"Items to audit: {items_not_mine} ({total_items} in total)", font= ("Open Sans", 12), text_color = "#8B7A6B")
     label_number_of_items_found.place(x=805, y=8)
@@ -833,7 +839,7 @@ if __name__ == "__main__":
     main_page.withdraw()
 
     test_first_selected_item = {
-        "Key_value_for_database": 1,
+        "Key_value_for_database": "40000435_18092026_02IT",
         "Document_number_SAP": "5100001234",
         "Company_code": "1000",
         "Document_date": "2026-09-28",
@@ -866,7 +872,8 @@ if __name__ == "__main__":
         order_by="Document_number_SAP",
         admin_role=None,
         user_email_address=None,
-        refresh_main_window=None
+        refresh_main_window=None,
+        personal_counter=16
     )
 
     main_page.mainloop()

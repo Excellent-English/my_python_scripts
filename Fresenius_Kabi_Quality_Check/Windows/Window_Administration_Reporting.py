@@ -21,7 +21,7 @@ db_admin = Database_Admin()
 reporting = Reporting()
 countries = db.get_countries()
 
-def run_window_administraton_reporting(adm_page):
+def run_window_administraton_reporting(adm_page, user_email_address):
     # Zamknij / ukryj główne okno
     adm_page.withdraw()   # albo destroy()
     # ctk.deactivate_automatic_dpi_awareness()
@@ -164,5 +164,5 @@ if __name__ == "__main__":
     adm_page = ctk.CTk()
     adm_page.withdraw()
 
-    run_window_administraton_reporting(adm_page)
+    run_window_administraton_reporting(adm_page, user_email_address=None)
     adm_page.mainloop()

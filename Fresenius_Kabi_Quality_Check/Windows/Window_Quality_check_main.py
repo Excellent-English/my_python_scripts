@@ -36,6 +36,7 @@ def run_quality_check_menu(menu_page, sap_id, admin_role, user_email_address):
 
     total_items = 0
     items_not_mine = 0
+    personal_counter = db.get_personal_counter("kacper.fertacz@fresenius-kabi.com")
 # ---------------------------------------------------------------------------------
 
     # zablokuj zamknięcie okna za pomocą "X"
@@ -123,8 +124,10 @@ def run_quality_check_menu(menu_page, sap_id, admin_role, user_email_address):
 
         status_number = first_selected_item['Verified']
 
-        run_quality_check_details(quality_check_page, sap_id, admin_role, user_email_address, first_selected_item, total_items, items_not_mine, status_number, country, company_code, qc_status, vendor_type, vendor_number, order_by, when_selection_changes)
-
+        run_quality_check_details(
+            quality_check_page, sap_id, admin_role, user_email_address, first_selected_item,
+            total_items, items_not_mine, status_number, country, company_code, qc_status,
+            vendor_type, vendor_number, order_by, when_selection_changes, personal_counter)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -187,8 +190,12 @@ def run_quality_check_menu(menu_page, sap_id, admin_role, user_email_address):
     button_load_items.place(x=300, y=395)
 
     label_number_of_items_found = App_Label_Title(frame_quality_check, text="Items to audit: 0 (0 in total)", font= ("Open Sans", 14), text_color = "#8B7A6B")
-    label_number_of_items_found.place(x=500, y=405)
+    label_number_of_items_found.place(x=500, y=395)
     label_number_of_items_found.configure(text=f"Items to audit: {items_not_mine} ({total_items} in total)")
+
+    label_personal_counter = App_Label_Title(frame_quality_check, text="Number of items audited today: 0", font= ("Open Sans", 14), text_color = "#8B7A6B")
+    label_personal_counter.place(x=500, y=415)
+    label_personal_counter.configure(text=f"Number of items audited today: {personal_counter}")
 
 
 # ---------------------------------------------------------------------------------------------------------
