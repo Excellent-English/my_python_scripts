@@ -18,7 +18,7 @@ db = Database()
 db_admin = Database_Admin()
 countries = db.get_countries()
 
-def run_window_administraton_reporting(adm_page, user_email_address):
+def run_window_administraton_reporting(adm_page):
     # Zamknij / ukryj główne okno
     adm_page.withdraw()   # albo destroy()
     # ctk.deactivate_automatic_dpi_awareness()
@@ -85,10 +85,9 @@ def run_window_administraton_reporting(adm_page, user_email_address):
 
 
     line_bottom = ctk.CTkFrame(reporting_page, height=2, width=1100, fg_color="#DDE2E7", corner_radius=0)
-    line_bottom.place(x=0, y=500)
+    line_bottom.place(x=0, y=550)
 
-
-
+# ---------------------------------------------------------------------------------
 
 
 
@@ -98,24 +97,36 @@ def run_window_administraton_reporting(adm_page, user_email_address):
 
 
 # ---------------------------------------------------------------------------------------------------------
-# ramki i podpisy do ramek na głównej stronie
+# ramki i podpisy do ramek po lewej stronie okna
 # ---------------------------------------------------------------------------------------------------------
 
-    frame_step_1 = AppFrame(reporting_page, height= 250)
-    frame_step_1.place(x=80, y=170)
+    frame_left = AppFrame(reporting_page, height= 250)
+    frame_left.place(x=70, y=170)
 
-    label_step_1_title = App_Label_Title(frame_step_1, text="STEP 1", font= ("Open Sans", 22, "bold"), text_color = "#755a44")
-    label_step_1_title.place(x=100, y=20)
+    label_left_title = App_Label_Title(frame_left, text="Searching criteria", font= ("Open Sans", 22, "bold"), text_color = "#755a44")
+    label_left_title.place(x=40, y=20)
 
-    label_step_1_subtitle = App_Label_Title(frame_step_1, text="Choose country and company code", font= ("Open Sans", 14), text_color = "#8B7A6B", justify="center")
-    label_step_1_subtitle.place(x=30, y=50)
+    label_left_subtitle = App_Label_Title(frame_left, text="Choose item status and vendor type", font= ("Open Sans", 14), text_color = "#8B7A6B", justify="center")
+    label_left_subtitle.place(x=23, y=50)
 
-    dropdown_countries = AppComboBox(frame_step_1, width = 260, values=countries)
-    dropdown_countries.place(x=20, y=100)
-    dropdown_countries.set("---")
+    dropdown_statuses = AppComboBox(frame_left, width = 260, values=["---"])
+    dropdown_statuses.place(x=20, y=100)
+    dropdown_statuses.set("---")
 
-    dropdown_company_codes = AppComboBox(frame_step_1, width = 260, values=["---"])
-    dropdown_company_codes.place(x=20, y=170)
+    dropdown_vendor_types = AppComboBox(frame_left, width = 260, values=["---"])
+    dropdown_vendor_types.place(x=20, y=170)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# ramki i podpisy do ramek po lewej stronie okna
+# ---------------------------------------------------------------------------------------------------------
+
+    frame_right = AppFrame(reporting_page, height= 430, width= 500)
+    frame_right.place(x=420, y=90)
+
+    label_right_title = App_Label_Title(frame_right, text="Number of open items:", font= ("Open Sans", 22, "bold"), text_color = "#755a44")
+    label_right_title.place(x=70, y=20)
+
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -124,5 +135,5 @@ if __name__ == "__main__":
     adm_page = ctk.CTk()
     adm_page.withdraw()
 
-    run_window_administraton_reporting(adm_page, user_email_address)
+    run_window_administraton_reporting(adm_page)
     adm_page.mainloop()

@@ -16,8 +16,35 @@ class Reporting:
             """
         )
 
-# Authentication=ActiveDirectoryIntegrated;
-# Authentication=ActiveDirectoryInteractive;
+# funkcja wyciągająca dane w formie tabeli ze wszystkimi otwartymi itemami per countries i company codes
+    def get_table_with_remaining_items(self, status, external_internal):
+        conn = self.get_connection()
+
+        query = """
+                SELECT DISTINCT Country, Company_code, COUNT(*) AS 'Number_of_open_items'
+                FROM quality_check_database
+                WHERE Verified = ? AND Internal_external_vendor = ?
+                GROUP BY Country, Company_code
+                ORDER BY Country
+            """
+
+        try:
+            df = pd.read_sql(query, conn, params=[status, external_internal])
+        finally:
+            conn.close()
+
+        return df
+
+
+
+
+
+
+
+# stare funkcje do usunięcia po sprawdzeniu tych powyższych
+
+
+
 
 # funkcja wyciągająca Document_number_SAP, User_name oraz Verified z tabeli
     def get_sap_documents_based_on_country(self, country, company_code):
