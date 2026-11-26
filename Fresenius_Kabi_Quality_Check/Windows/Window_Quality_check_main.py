@@ -36,7 +36,7 @@ def run_quality_check_menu(menu_page, sap_id, admin_role, user_email_address):
 
     total_items = 0
     items_not_mine = 0
-    personal_counter = db.get_personal_counter("kacper.fertacz@fresenius-kabi.com")
+    personal_counter = db.get_personal_counter(user_email_address)
 # ---------------------------------------------------------------------------------
 
     # zablokuj zamknięcie okna za pomocą "X"

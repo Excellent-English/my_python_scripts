@@ -326,6 +326,8 @@ def run_quality_check_details(quality_check_page,
         if status_number == "4":
             db_qc.change_4_to_5(user_email_address, comment_dedicated_to_selected_item, follow_up_dedicated_to_selected_item, first_selected_item['Key_value_for_database'])
 
+        personal_counter = db.get_personal_counter(user_email_address)
+        label_personal_counter.configure(text=f"Number of items audited today: {personal_counter}")
         reload_quality_check_items()
 
 
