@@ -21,11 +21,11 @@ class Reporting:
         conn = self.get_connection()
 
         query = """
-                SELECT DISTINCT Country, Company_code, COUNT(*) AS 'Number_of_open_items'
+                SELECT Country, Company_code AS 'Company code', COUNT(*) AS 'Open items'
                 FROM quality_check_database
                 WHERE Verified = ? AND Internal_external_vendor = ?
                 GROUP BY Country, Company_code
-                ORDER BY Country
+                ORDER BY Country, Company_code
             """
 
         try:
