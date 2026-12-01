@@ -23,7 +23,8 @@ countries = db.get_countries()
 
 def run_quality_check_details(quality_check_page,
                               sap_id, admin_role, user_email_address, first_selected_item, total_items, items_not_mine, status_number,
-                              country, company_code, qc_status, vendor_type, vendor_number, order_by, refresh_main_window, personal_counter):
+                              country, company_code, qc_status, vendor_type, vendor_number, order_by, refresh_main_window, personal_counter,
+                              refresh_personal_counter):
     print("OPENING NEW DETAILS WINDOW")
 
     # Zamknij / ukryj główne okno
@@ -81,6 +82,7 @@ def run_quality_check_details(quality_check_page,
         quality_check_page_details.destroy()
 
         refresh_main_window()
+        refresh_personal_counter()
 
         quality_check_page.deiconify()
         quality_check_page.lift()
@@ -231,6 +233,8 @@ def run_quality_check_details(quality_check_page,
         if not new_first_selected_item:
             print("No items found for selected criteria")
             quality_check_page_details.destroy()
+            refresh_main_window()
+            refresh_personal_counter()
             quality_check_page.deiconify()
             quality_check_page.lift()
             quality_check_page.focus_force()
@@ -250,6 +254,8 @@ def run_quality_check_details(quality_check_page,
             admin_role=admin_role
         )
 
+        new_personal_counter = db.get_personal_counter(user_email_address)
+
         quality_check_page_details.destroy()
 
         run_quality_check_details(
@@ -267,7 +273,9 @@ def run_quality_check_details(quality_check_page,
             vendor_type=vendor_type,
             vendor_number=vendor_number,
             order_by=order_by,
-            refresh_main_window=refresh_main_window
+            refresh_main_window=refresh_main_window,
+            personal_counter=new_personal_counter,
+            refresh_personal_counter=refresh_personal_counter
         )
 
 
@@ -326,8 +334,8 @@ def run_quality_check_details(quality_check_page,
         if status_number == "4":
             db_qc.change_4_to_5(user_email_address, comment_dedicated_to_selected_item, follow_up_dedicated_to_selected_item, first_selected_item['Key_value_for_database'])
 
-        personal_counter = db.get_personal_counter(user_email_address)
-        label_personal_counter.configure(text=f"Number of items audited today: {personal_counter}")
+        # personal_counter = db.get_personal_counter(user_email_address)
+        # label_personal_counter.configure(text=f"Number of items audited today: {personal_counter}")
         reload_quality_check_items()
 
 
@@ -874,8 +882,9 @@ if __name__ == "__main__":
         order_by="Document_number_SAP",
         admin_role=None,
         user_email_address=None,
-        refresh_main_window=None,
-        personal_counter=16
+        refresh_main_window=lambda: None,
+        personal_counter=16,
+        refresh_personal_counter=lambda: None
     )
 
     main_page.mainloop()

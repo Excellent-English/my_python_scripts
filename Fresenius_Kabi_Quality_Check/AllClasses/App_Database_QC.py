@@ -1,17 +1,7 @@
 import pyodbc
+from Fresenius_Kabi_Quality_Check.AllClasses.App_Database import Database
 
-class Database_QC:
-
-# funkcja nawiązująca połączenie z tabelową sqlową
-    def get_connection(self):
-        return pyodbc.connect(
-            """
-            Driver={ODBC Driver 18 for SQL Server};
-            Server=tcp:sscciq.database.windows.net,1433;
-            Database=SSC CIQ;
-            Authentication=ActiveDirectoryInteractive;
-            """
-        )
+class Database_QC(Database):
 
 # 3 funkcje, które są uruchamiane po kliknięciu na "Save & next" button
 
@@ -34,7 +24,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
     def change_1_to_3(self, Who_changed_from_1_to_2_or_3, Controls_column, First_comment, Key_value_for_database):
@@ -56,7 +45,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
     def change_2_to_4(self, Who_changed_from_2_to_4, First_comment, Second_comment, Key_value_for_database):
@@ -78,7 +66,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
     def change_4_to_5(self, Who_changed_from_4_to_5, First_comment, Second_comment, Key_value_for_database):
@@ -100,7 +87,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # Funkcja uruchamiana za pomocą przycisku "Reject"
@@ -124,7 +110,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 
@@ -149,7 +134,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -174,7 +158,6 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # funkcja odwołująca flagę "Yes" do itemu, który aktualnie jest przeglądany
@@ -197,4 +180,3 @@ class Database_QC:
         conn.commit()
 
         cursor.close()
-        conn.close()

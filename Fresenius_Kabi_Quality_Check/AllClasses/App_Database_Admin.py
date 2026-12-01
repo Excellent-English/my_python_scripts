@@ -1,19 +1,9 @@
 import sqlite3
 import pyodbc
 import pandas as pd
+from Fresenius_Kabi_Quality_Check.AllClasses.App_Database import Database
 
-class Database_Admin:
-
-# funkcja nawiązująca połączenie z tabelową sqlową
-    def get_connection(self):
-        return pyodbc.connect(
-            """
-            Driver={ODBC Driver 18 for SQL Server};
-            Server=tcp:sscciq.database.windows.net,1433;
-            Database=SSC CIQ;
-            Authentication=ActiveDirectoryInteractive;
-            """
-        )
+class Database_Admin (Database):
 
 # funkcja wyciągająca w formie listy wszystkie kraje
     def get_countries(self):
@@ -27,7 +17,6 @@ class Database_Admin:
             """
 
         df = pd.read_sql_query(query, conn)
-        conn.close()
         return df["Country"].tolist()
 
 
@@ -45,7 +34,6 @@ class Database_Admin:
             params=[country, company_code]
         )
 
-        conn.close()
         return [
             {
                 "monthly_posted_documents": row["Monthly_posted_documents"],
@@ -69,7 +57,6 @@ class Database_Admin:
 
         df = pd.read_sql_query(query, conn)
 
-        conn.close()
         return df["Country"].tolist()
 
 
@@ -94,7 +81,6 @@ class Database_Admin:
             params=[country]
         )
 
-        conn.close()
         return df["Company_code"].tolist()
 
 
@@ -119,7 +105,6 @@ class Database_Admin:
             params=[typed_email_address_top_right]
         )
 
-        conn.close()
         return not df.empty
 
 
@@ -144,7 +129,6 @@ class Database_Admin:
             params=[typed_email_address_middle_left]
         )
 
-        conn.close()
         return not df.empty
 
 
@@ -166,8 +150,6 @@ class Database_Admin:
             conn,
             params=[typed_email_address_middle_left]
         )
-
-        conn.close()
 
         if df.empty:
             return None
@@ -192,7 +174,6 @@ class Database_Admin:
             params=[sap_id]
         )
 
-        conn.close()
         return df["New_joiner"].tolist()
 
 
@@ -251,7 +232,6 @@ class Database_Admin:
             raise
         finally:
             cursor.close()
-            conn.close()
 
 # funkcja umieszczona w people management - middle left
 # funkcja zabierająca użytkownikowi dostęp admina
@@ -308,7 +288,6 @@ class Database_Admin:
             raise
         finally:
             cursor.close()
-            conn.close()
 
 
 # funkcja umieszczona w people management - middle left
@@ -329,7 +308,6 @@ class Database_Admin:
         )
 
         print(df["Country"].tolist())
-        conn.close()
         return df["Country"].tolist()
 
 
@@ -355,7 +333,6 @@ class Database_Admin:
             conn,
             params=[sap_id]
         )
-        conn.close()
 
         print(df["Country"].tolist())
         return df["Country"].tolist()
@@ -398,7 +375,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # funkcja umieszczona w people management - middle left
@@ -424,7 +400,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 
@@ -467,7 +442,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # funkcja umieszczona w people management - middle right
@@ -506,7 +480,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -530,7 +503,6 @@ class Database_Admin:
             conn
         )
 
-        conn.close()
         return df["User_name"].tolist()
 
 
@@ -568,7 +540,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 # funkcja umieszczona w people management - bottom right
@@ -586,7 +557,6 @@ class Database_Admin:
             conn
         )
 
-        conn.close()
         return df["SAP_user"].tolist()
 
 
@@ -612,7 +582,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 
@@ -688,7 +657,6 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()
 
 
 
@@ -743,4 +711,3 @@ class Database_Admin:
         conn.commit()
 
         cursor.close()
-        conn.close()

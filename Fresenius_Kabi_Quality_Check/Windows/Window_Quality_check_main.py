@@ -99,6 +99,10 @@ def run_quality_check_menu(menu_page, sap_id, admin_role, user_email_address):
 
         label_number_of_items_found.configure(text = f"Items to audit: {items_not_mine} ({total_items} in total)")
 
+    def refresh_personal_counter(*_):
+        nonlocal personal_counter
+        personal_counter = db.get_personal_counter(user_email_address)
+        label_personal_counter.configure(text=f"Number of items audited today: {personal_counter}")
 
     def load_quality_check_items():
         country = dropdown_countries.get()
@@ -127,7 +131,8 @@ def run_quality_check_menu(menu_page, sap_id, admin_role, user_email_address):
         run_quality_check_details(
             quality_check_page, sap_id, admin_role, user_email_address, first_selected_item,
             total_items, items_not_mine, status_number, country, company_code, qc_status,
-            vendor_type, vendor_number, order_by, when_selection_changes, personal_counter)
+            vendor_type, vendor_number, order_by, when_selection_changes, personal_counter,
+            refresh_personal_counter)
 
 
 # ---------------------------------------------------------------------------------------------------------
