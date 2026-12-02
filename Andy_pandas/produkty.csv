@@ -1,0 +1,17 @@
+id_produktu,nazwa,kategoria,cena
+101,Klawiatura mechaniczna,Elektronika,349.0
+102,Mysz bezprzewodowa,Elektronika,129.99
+103,"Monitor 27""",Elektronika,1199.0
+104,Słuchawki BT,Elektronika,279.5
+105,Kabel USB-C,Akcesoria,39.9
+106,Podkładka pod mysz,Akcesoria,49.0
+107,Hub USB,Akcesoria,119.0
+108,Plecak na laptopa,Akcesoria,219.0
+109,Python. Wprowadzenie,Książki,129.0
+110,Analiza danych z pandas,Książki,99.0
+111,Czysty kod,Książki,79.0
+112,Kubek programisty,Gadżety,35.0
+113,Naklejki (zestaw),Gadżety,15.0
+114,Lampka LED,Gadżety,89.0
+115,Krzesło biurowe,Meble,899.0
+116,Biurko regulowane,Meble,1899.0
