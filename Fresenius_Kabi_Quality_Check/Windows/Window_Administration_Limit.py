@@ -10,6 +10,7 @@ from Fresenius_Kabi_Quality_Check.AllClasses.App_Database import Database
 from Fresenius_Kabi_Quality_Check.AllClasses.App_Database_Admin import Database_Admin
 from Fresenius_Kabi_Quality_Check.AllClasses.App_Dropdown import AppComboBox
 from Fresenius_Kabi_Quality_Check.AllClasses.App_Entry_Box import App_Entry_Box
+from Fresenius_Kabi_Quality_Check.AllClasses.Resource_Path import resource_path
 
 global country, company_code, current_monthly_posted_documents, current_amount_limit, current_new_hire_percentage
 
@@ -27,10 +28,9 @@ def run_window_administraton_limit(adm_page, user_email_address):
     # Gdyby była potrzeba zmiany tytułu w kolejnych oknach:
     # menu_page = AppWindow(title="Inny tytuł okna")
 
-
     # Dodanie przycisku zawierającego ikonę power off- przycisk zamyka aplikację
     # 1. Wczytanie obrazu z pliku
-    image = Image.open("../Images/Power_off_icon.png")
+    image = Image.open(resource_path("Images/Power_off_icon.png"))
     # 2. Utworzenie CTkImage
     power_off_icon = ctk.CTkImage(light_image=image, dark_image=image, size=(35, 35))
     # 3. Przycisk z ikoną (bez tekstu) osadzony na banerze
@@ -60,7 +60,7 @@ def run_window_administraton_limit(adm_page, user_email_address):
         adm_page.focus_force()
 
     # 1. Wczytanie obrazu z pliku
-    image = Image.open("../Images/Return_icon.png")
+    image = Image.open(resource_path("Images/Return_icon.png"))
     # 2. Utworzenie CTkImage
     power_off_icon = ctk.CTkImage(light_image=image, dark_image=image, size=(20,30))
     # 3. Przycisk z ikoną (bez tekstu) osadzony na banerze
@@ -98,6 +98,8 @@ def run_window_administraton_limit(adm_page, user_email_address):
         text_input_category_2.delete(0, "end")
         text_input_category_3.delete(0, "end")
 
+        check_save_changes_button()
+
 
     def when_selection_changes_admin(*_):
         global country, company_code, current_monthly_posted_documents, current_amount_limit, current_new_hire_percentage
@@ -127,6 +129,7 @@ def run_window_administraton_limit(adm_page, user_email_address):
 
         print(country)
         print(company_code)
+        check_save_changes_button()
         return country, company_code, current_monthly_posted_documents, current_amount_limit, current_new_hire_percentage
 
 
@@ -176,6 +179,8 @@ def run_window_administraton_limit(adm_page, user_email_address):
         text_input_bottom_category_1.delete(0, "end")
         text_input_bottom_category_2.delete(0, "end")
         text_input_bottom_category_3.delete(0, "end")
+
+        check_create_item_button()
 
         updated_countries = db_admin.get_countries_limits()
         dropdown_countries.set_values(updated_countries)
@@ -242,9 +247,27 @@ def run_window_administraton_limit(adm_page, user_email_address):
     label_step_3_subtitle = App_Label_Title(frame_step_3, text="Save all the changes", font= ("Open Sans", 14), text_color = "#8B7A6B", justify="center")
     label_step_3_subtitle.place(x=70, y=50)
 
-    button_load_items = Button_Brown(frame_step_3, text= "💾  Save changes", command=save_changes_button)
+    button_load_items = Button_Brown(frame_step_3, text= "💾  Save changes", command=save_changes_button, state="disabled")
     button_load_items.place(x=63, y=127)
 
+
+    def check_save_changes_button(event=None):
+        selected_country = dropdown_countries.get()
+        selected_company_code = dropdown_company_codes.get()
+        value_1 = text_input_category_1.get().strip()
+        value_2 = text_input_category_2.get().strip()
+        value_3 = text_input_category_3.get().strip()
+
+        if (selected_country != "---" and selected_company_code != "---"
+                and value_1 != "" and value_2 != "" and value_3 != ""):
+            button_load_items.configure(state="normal")
+        else:
+            button_load_items.configure(state="disabled")
+
+    text_input_category_1.bind("<KeyRelease>", check_save_changes_button)
+    text_input_category_2.bind("<KeyRelease>", check_save_changes_button)
+    text_input_category_3.bind("<KeyRelease>", check_save_changes_button)
+    check_save_changes_button()
 
 # ---------------------------------------------------------------------------------------------------------
 # ramka na dole ekranu służąca do dodawania kraju i company codu
@@ -282,8 +305,28 @@ def run_window_administraton_limit(adm_page, user_email_address):
     text_input_bottom_category_3.place(x=505, y=138)
 
 
-    button_load_items = Button_Brown(frame_bottom, command=create_item_button, text= "➕  Create item")
-    button_load_items.place(x=693, y=98)
+    button_create_items = Button_Brown(frame_bottom, command=create_item_button, text= "➕  Create item", state="disabled")
+    button_create_items.place(x=693, y=98)
+
+    def check_create_item_button(event=None):
+        country = text_input_bottom_country.get().strip()
+        company_code = text_input_bottom_company_code.get().strip()
+        category_1 = text_input_bottom_category_1.get().strip()
+        category_2 = text_input_bottom_category_2.get().strip()
+        category_3 = text_input_bottom_category_3.get().strip()
+
+        if (country != "" and company_code != ""
+                and category_1 != "" and category_2 != "" and category_3 != ""):
+            button_create_items.configure(state="normal")
+        else:
+            button_create_items.configure(state="disabled")
+
+    text_input_bottom_country.bind("<KeyRelease>",check_create_item_button)
+    text_input_bottom_company_code.bind("<KeyRelease>",check_create_item_button)
+    text_input_bottom_category_1.bind("<KeyRelease>",check_create_item_button)
+    text_input_bottom_category_2.bind("<KeyRelease>",check_create_item_button)
+    text_input_bottom_category_3.bind("<KeyRelease>",check_create_item_button)
+    check_create_item_button()
 
 
 if __name__ == "__main__":
