@@ -1,3 +1,5 @@
+# początkowy kod
+
 try:
     import pyi_splash          # istnieje tylko w exe zbudowanym z --splash
 except ImportError:
