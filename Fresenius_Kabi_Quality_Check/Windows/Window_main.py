@@ -1,18 +1,31 @@
+try:
+    import pyi_splash          # istnieje tylko w exe zbudowanym z --splash
+except ImportError:
+    pyi_splash = None          # np. uruchomienie z PyCharma
+
 import tkinter as tk
 
 # ---------------------------------------------------------------------------------------------------------
 # 1. Małe okienko oczekiwania - pierwsza rzecz w pliku
 # ---------------------------------------------------------------------------------------------------------
 splash = tk.Tk()
-splash.overrideredirect(True)                      # bez paska tytułu
+splash.overrideredirect(True)
 splash.configure(bg="white", highlightbackground="#755a44", highlightthickness=2)
-splash.geometry("340x90+500+320")
+
+w, h = 340, 90
+x = (splash.winfo_screenwidth() - w) // 2
+y = (splash.winfo_screenheight() - h) // 2
+splash.geometry(f"{w}x{h}+{x}+{y}")
+
 tk.Label(
     splash,
     text="Starting the application...\nPlease sign in when the Microsoft window appears.",
     font=("Open Sans", 11), fg="#755a44", bg="white"
 ).pack(expand=True)
 splash.update()
+
+if pyi_splash:
+    pyi_splash.close()
 
 # ---------------------------------------------------------------------------------------------------------
 # 2. Logowanie do bazy w wątku, okienko jest cały czas odświeżane
